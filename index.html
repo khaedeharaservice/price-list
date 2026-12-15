@@ -1,0 +1,2379 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khaedehara Service – Joki Genshin Impact, Wuthering Waves &amp; Honkai: Star Rail</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #0b090a;
+      color: #f5f2f2;
+      -webkit-text-size-adjust: 100%;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .section-container {
+      width: 100%;
+      max-width: 1040px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .glass-card {
+      background: rgba(20, 14, 16, 0.94);
+      border: 1px solid rgba(153, 27, 27, 0.34);
+      box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.8);
+      border-radius: 16px;
+      min-width: 0;
+      max-width: 100%;
+      transition: border-color 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(185, 28, 28, 0.65);
+    }
+    .glow-btn {
+      background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+      box-shadow: 0 4px 18px rgba(37, 211, 102, 0.28);
+      color: #ffffff;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .glow-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 22px rgba(37, 211, 102, 0.42);
+    }
+    .neon-badge {
+      background: rgba(127, 29, 29, 0.28);
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      color: #fecaca;
+    }
+    .cyan-badge {
+      background: rgba(153, 27, 27, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.32);
+      color: #fca5a5;
+    }
+    .game-card-btn {
+      background: rgba(18, 13, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d6d3d1;
+      transition: all 0.2s ease;
+    }
+    .game-card-btn:hover {
+      border-color: rgba(185, 28, 28, 0.5);
+      background: rgba(28, 17, 20, 0.96);
+    }
+    .game-card-active-gi {
+      background: linear-gradient(135deg, rgba(127, 29, 29, 0.42) 0%, rgba(153, 27, 27, 0.24) 100%);
+      border: 1.5px solid #b91c1c;
+      color: #ffffff;
+      box-shadow: 0 8px 22px -8px rgba(153, 27, 27, 0.55);
+    }
+    .game-card-active-wuwa {
+      background: linear-gradient(135deg, rgba(153, 27, 27, 0.36) 0%, rgba(127, 29, 29, 0.22) 100%);
+      border: 1.5px solid #991b1b;
+      color: #ffffff;
+      box-shadow: 0 8px 22px -8px rgba(127, 29, 29, 0.5);
+    }
+    .game-card-active-hsr {
+      background: linear-gradient(135deg, rgba(185, 28, 28, 0.34) 0%, rgba(127, 29, 29, 0.22) 100%);
+      border: 1.5px solid #dc2626;
+      color: #ffffff;
+      box-shadow: 0 8px 22px -8px rgba(185, 28, 28, 0.48);
+    }
+    .tab-btn-default {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #d6d3d1;
+    }
+    .tab-btn-default:hover {
+      background: rgba(127, 29, 29, 0.25);
+      border-color: rgba(185, 28, 28, 0.4);
+      color: #ffffff;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(248, 113, 113, 0.35) !important;
+      box-shadow: 0 4px 14px rgba(127, 29, 29, 0.45);
+    }
+    .tab-active-wuwa {
+      background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(248, 113, 113, 0.35) !important;
+      box-shadow: 0 4px 14px rgba(153, 27, 27, 0.45);
+    }
+    .tab-active-hsr {
+      background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%) !important;
+      color: #ffffff !important;
+      border-color: rgba(252, 165, 165, 0.35) !important;
+      box-shadow: 0 4px 14px rgba(185, 28, 28, 0.45);
+    }
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(13, 10, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      min-width: 0;
+    }
+    .item-row:hover {
+      border-color: rgba(185, 28, 28, 0.45);
+      background: rgba(26, 16, 19, 0.95);
+    }
+    .add-btn-gi, .add-btn-wuwa, .add-btn-hsr {
+      background: rgba(127, 29, 29, 0.32);
+      border: 1px solid rgba(185, 28, 28, 0.5);
+      color: #fecaca;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .add-btn-gi:hover, .add-btn-wuwa:hover, .add-btn-hsr:hover {
+      background: #991b1b;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+    .hero-gradient-text {
+      background: linear-gradient(90deg, #fca5a5 0%, #f87171 55%, #fecaca 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: #fca5a5;
+    }
+    .logo-badge {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+      color: #ffffff;
+    }
+    .primary-gradient-btn {
+      background: linear-gradient(90deg, #7f1d1d 0%, #b91c1c 100%);
+      color: #ffffff;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+    .primary-gradient-btn:hover {
+      background: linear-gradient(90deg, #991b1b 0%, #dc2626 100%);
+    }
+  </style>
+</head>
+<body class="antialiased bg-[#0b090a] text-[#f5f2f2] selection:bg-[#991b1b] selection:text-white">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-red-950/70 bg-[#0b090a]/95 backdrop-blur-md">
+    <div class="section-container flex h-16 items-center justify-between gap-2">
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="relative logo-badge flex h-9 w-9 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-red-700/60 text-sm font-extrabold shadow-md shadow-red-950/60">
+          <img
+            src="https://lh3.googleusercontent.com/d/1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc=s256"
+            alt="Logo Khaedehara Service"
+            class="h-full w-full object-cover"
+            onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc&sz=w256';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drive.google.com/uc?export=view&id=1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <span style="display: none;" class="h-full w-full items-center justify-center">KS</span>
+        </span>
+        <span class="truncate text-base sm:text-lg font-extrabold tracking-tight text-white">Khaedehara Service</span>
+      </a>
+
+      <nav class="flex items-center gap-3 sm:gap-5 text-sm font-medium text-stone-300 shrink-0">
+        <a href="#harga" class="hover:text-white transition">Harga</a>
+        <a href="#cara-order" class="hidden sm:inline hover:text-white transition">Cara Order</a>
+        <a
+          href="https://wa.me/6287865224611?text=Halo%20Mimin%20Khaedehara%20Service%2C%20saya%20mau%20tanya%20%2F%20order%20joki."
+          target="_blank"
+          rel="noopener"
+          class="rounded-lg bg-red-950/60 border border-red-800/50 px-3 py-1.5 text-xs font-semibold text-red-200 hover:bg-red-900/60 transition"
+        >
+          Chat Mimin
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-red-950/60 pt-10 pb-12 sm:pt-14 sm:pb-16">
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-64 sm:w-[440px] rounded-full bg-red-900/20 blur-[110px]"></div>
+
+    <div class="section-container relative">
+      <div class="max-w-2xl">
+        <div class="mb-4 inline-flex items-center gap-2 rounded-full neon-badge px-3.5 py-1 text-xs font-semibold">
+          <span class="h-2 w-2 rounded-full bg-red-400"></span>
+          Khaedehara Service • Genshin Impact, Wuthering Waves &amp; Honkai: Star Rail
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Khaedehara Service
+        </h1>
+
+        <h2 class="hero-gradient-text mt-3 text-base sm:text-xl font-bold">
+          Khaedehara Service menyediakan jasa joki Genshin Impact, Wuthering Waves &amp; Honkai: Star Rail
+        </h2>
+
+        <p class="mt-3 text-sm sm:text-base text-stone-300 leading-relaxed">
+          Menyediakan juga akun Genshin Impact / Wuthering Waves: <span class="text-white font-medium">akun starter, akun reroll, dan akun endgame</span>. Joki dikerjakan manual, progres bisa dipantau lewat <span class="text-red-300 font-semibold">live TikTok @paujoki</span>.
+        </p>
+
+        <!-- Primary CTA -->
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="https://wa.me/6287865224611?text=Halo%20Mimin%20Khaedehara%20Service%2C%20saya%20mau%20order%20joki."
+            target="_blank"
+            rel="noopener"
+            class="glow-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
+          >
+            <span>💬 Chat Mimin</span>
+          </a>
+          <a
+            href="#harga"
+            class="inline-flex items-center justify-center rounded-xl border border-red-900/50 bg-red-950/30 px-5 py-3 text-sm font-semibold text-red-100 hover:bg-red-950/50 transition"
+          >
+            Lihat Price List
+          </a>
+        </div>
+
+        <!-- Feature Badges -->
+        <div class="mt-6 flex flex-wrap gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-lg cyan-badge px-3 py-1.5 text-xs font-semibold">
+            100% Aman &amp; Trusted
+          </span>
+          <a
+            href="https://www.tiktok.com/@paujoki"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-lg neon-badge px-3 py-1.5 text-xs font-semibold hover:brightness-110 transition"
+          >
+            Live TikTok @paujoki
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Price List Section -->
+  <section id="harga" class="py-10 sm:py-14">
+    <div class="section-container">
+
+      <!-- Menu Pilihan Game Utama -->
+      <div class="mb-7">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Langkah 1 · Pilih Game</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">Pilih Menu Joki Game</h2>
+        <p class="mt-1 text-xs sm:text-sm text-stone-400">Pilih game di bawah ini untuk membuka daftar harga (price list) joki yang tersedia.</p>
+
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <!-- Tombol Pilih Genshin Impact -->
+          <button
+            id="btn-game-gi"
+            onclick="switchGame('gi')"
+            class="game-card-btn game-card-active-gi flex items-center justify-between gap-3 rounded-2xl p-4 text-left"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-red-950/70 border border-red-700/50 text-lg font-extrabold text-red-200 shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/d/1reWcLJgiDYgCsqm64nzGfxOKW-pAjxOZ=s256"
+                  alt="Logo Genshin Impact"
+                  class="h-full w-full object-cover"
+                  onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1reWcLJgiDYgCsqm64nzGfxOKW-pAjxOZ&sz=w256';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drive.google.com/uc?export=view&id=1reWcLJgiDYgCsqm64nzGfxOKW-pAjxOZ';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                />
+                <span style="display: none;" class="h-full w-full items-center justify-center">✦</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-red-300">Joki Game</div>
+                <div class="text-base font-extrabold text-white truncate">Genshin Impact</div>
+                <div class="text-[11px] text-stone-300 truncate">Rawat Akun, Quest, Primo, Build, Explore, Endgame</div>
+              </div>
+            </div>
+            <span id="badge-game-gi" class="shrink-0 rounded-lg bg-red-900/60 border border-red-700/50 px-2.5 py-1 text-[11px] font-bold text-red-100">
+              Aktif
+            </span>
+          </button>
+
+          <!-- Tombol Pilih Wuthering Waves -->
+          <button
+            id="btn-game-wuwa"
+            onclick="switchGame('wuwa')"
+            class="game-card-btn flex items-center justify-between gap-3 rounded-2xl p-4 text-left"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-red-950/60 border border-red-800/45 text-lg font-extrabold text-red-200 shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/d/1kDPvyaKDeuaH751xZN9jeL71Kq9hWyt2=s256"
+                  alt="Logo Wuthering Waves"
+                  class="h-full w-full object-cover"
+                  onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1kDPvyaKDeuaH751xZN9jeL71Kq9hWyt2&sz=w256';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drive.google.com/uc?export=view&id=1kDPvyaKDeuaH751xZN9jeL71Kq9hWyt2';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                />
+                <span style="display: none;" class="h-full w-full items-center justify-center">◈</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-red-300">Joki Game</div>
+                <div class="text-base font-extrabold text-white truncate">Wuthering Waves</div>
+                <div class="text-[11px] text-stone-300 truncate">Rawat Akun, Quest, Build, Databank, Eksplorasi</div>
+              </div>
+            </div>
+            <span id="badge-game-wuwa" class="shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-stone-300">
+              Lihat Harga
+            </span>
+          </button>
+
+          <!-- Tombol Pilih Honkai: Star Rail -->
+          <button
+            id="btn-game-hsr"
+            onclick="switchGame('hsr')"
+            class="game-card-btn flex items-center justify-between gap-3 rounded-2xl p-4 text-left"
+          >
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl overflow-hidden bg-red-950/60 border border-red-800/45 text-lg font-extrabold text-red-200 shadow-sm">
+                <img
+                  src="https://lh3.googleusercontent.com/d/13En13LD6jky58OAPP4tBj9Bup0ja8JFe=s256"
+                  alt="Logo Honkai: Star Rail"
+                  class="h-full w-full object-cover"
+                  onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=13En13LD6jky58OAPP4tBj9Bup0ja8JFe&sz=w256';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drive.google.com/uc?export=view&id=13En13LD6jky58OAPP4tBj9Bup0ja8JFe';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                />
+                <span style="display: none;" class="h-full w-full items-center justify-center">★</span>
+              </span>
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-red-300">Joki Game</div>
+                <div class="text-base font-extrabold text-white truncate">Honkai: Star Rail</div>
+                <div class="text-[11px] text-stone-300 truncate">Rawat Akun, Quest, Eksplorasi, Build &amp; Endgame</div>
+              </div>
+            </div>
+            <span id="badge-game-hsr" class="shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-stone-300">
+              Lihat Harga
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PANEL 1: PRICE LIST GENSHIN IMPACT                        -->
+      <!-- ========================================================= -->
+      <div id="panel-gi">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Genshin Impact</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-extrabold text-white">Price List Joki Genshin Impact</h3>
+            <p class="mt-1 text-xs sm:text-sm text-stone-400">Klik <span class="text-red-300 font-semibold">+ Tambah</span> pada paket untuk hitung total &amp; kirim order ke WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Genshin Impact) -->
+        <div class="flex flex-wrap gap-2 mb-7">
+          <button onclick="filterCategory('gi', 'all', this)" class="filter-tab-gi tab-active rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold transition">
+            Semua
+          </button>
+          <button onclick="filterCategory('gi', 'rawat', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Rawat Akun
+          </button>
+          <button onclick="filterCategory('gi', 'archon', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Quest Archon
+          </button>
+          <button onclick="filterCategory('gi', 'primogem', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Primogem / IF
+          </button>
+          <button onclick="filterCategory('gi', 'build', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Build Char
+          </button>
+          <button onclick="filterCategory('gi', 'explore', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Explore Map
+          </button>
+          <button onclick="filterCategory('gi', 'mancing', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Mancing Mania
+          </button>
+          <button onclick="filterCategory('gi', 'materials', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Materials
+          </button>
+          <button onclick="filterCategory('gi', 'endgame', this)" class="filter-tab-gi tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Endgame
+          </button>
+        </div>
+
+        <!-- Cards Grid (Genshin Impact) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- 1. Promo Rawat Akun -->
+          <div data-category="rawat" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between border-purple-500/40">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                    PROMO BULANAN
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Promo Rawat Akun</h3>
+                  <p class="text-xs text-slate-400">Durasi 30 Hari penuh</p>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-lg font-extrabold text-emerald-400">50k</div>
+                  <div class="text-[11px] text-slate-400">/ Bulan</div>
+                </div>
+              </div>
+
+              <div class="mb-4 rounded-xl bg-black/40 border border-white/10 p-3">
+                <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+                  <span class="text-slate-300">Ketersediaan Slot</span>
+                  <span class="text-purple-300 font-bold">Slot : 3/5</span>
+                </div>
+                <div class="h-2 w-full rounded-full bg-slate-800 overflow-hidden">
+                  <div class="h-full w-3/5 rounded-full bg-gradient-to-r from-purple-500 to-sky-400"></div>
+                </div>
+              </div>
+
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fasilitas Lengkap:</p>
+              <div class="grid grid-cols-2 gap-2 text-xs text-slate-200 mb-4">
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ DAILY</div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ RESIN</div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ EXPEDISI</div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ WEEKLY BOSS X3</div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ CLAIM BP</div>
+                <div class="flex items-center gap-1.5 rounded-lg bg-white/5 px-2.5 py-1.5">✅ CLAIM COIN POT</div>
+                <div class="col-span-2 flex items-center gap-1.5 rounded-lg bg-sky-500/10 border border-sky-500/20 px-2.5 py-1.5 text-sky-200 font-medium">
+                  📸 DAILY REPORT SETIAP HARI
+                </div>
+              </div>
+            </div>
+
+            <button
+              onclick="addToOrder('[Genshin] Promo Rawat Akun (30 Hari)', 50000)"
+              class="primary-gradient-btn w-full rounded-xl py-2.5 text-xs font-bold text-white hover:opacity-95 transition"
+            >
+              + Tambah Paket Rawat Akun (Rp 50.000)
+            </button>
+          </div>
+
+          <!-- 2. Quest Archon & Story/Hangout -->
+          <div data-category="archon" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                    MAIN STORY
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Quest Archon</h3>
+                  <p class="text-xs text-slate-400">Harga per Region / Chapter</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Mondstadt</div>
+                    <div class="text-[11px] text-slate-400">Prologue • Act 1–3</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">25k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Mondstadt (Prologue Act 1-3)', 25000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Liyue</div>
+                    <div class="text-[11px] text-slate-400">Chapter I • Act 1–5</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">50k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Liyue (Chapter I Act 1-5)', 50000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Inazuma</div>
+                    <div class="text-[11px] text-slate-400">Chapter II • Act 1–4</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">50k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Inazuma (Chapter II Act 1-4)', 50000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Sumeru</div>
+                    <div class="text-[11px] text-slate-400">Chapter III • Act 1–6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">125k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Sumeru (Chapter III Act 1-6)', 125000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Fontaine</div>
+                    <div class="text-[11px] text-slate-400">Chapter IV • Act 1–6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">140k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Fontaine (Chapter IV Act 1-6)', 140000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Natlan</div>
+                    <div class="text-[11px] text-slate-400">Chapter V • Act 1–6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">135k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Natlan (Chapter V Act 1-6)', 135000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Nodkrai</div>
+                    <div class="text-[11px] text-slate-400">Song of the Welkin Moon • Act 1–10</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">180k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Nodkrai (Act 1-10)', 180000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Sneznaya</div>
+                    <div class="text-[11px] text-slate-400">Chapter VI • Act 1–6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">100k</span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Sneznaya (Chapter VI Act 1-6)', 100000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row border-purple-500/25 bg-purple-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-purple-200">Chapter Interlude</div>
+                    <div class="text-[11px] text-slate-400">Harga per Interlude (semua chapter)</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-purple-300">15k <span class="text-[10px] font-normal text-slate-400">/interlude</span></span>
+                    <button onclick="addToOrder('[Genshin] Quest Archon - Chapter Interlude (per Interlude)', 15000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <!-- Sub-bagian Story & Hangout Quest -->
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Story &amp; Hangout Quest</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Quest Karakter B5</div>
+                        <div class="text-[11px] text-slate-400">Story Quest Bintang 5 (per karakter)</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">10k <span class="text-[10px] font-normal text-slate-400">/char</span></span>
+                        <button onclick="addToOrder('[Genshin] Quest Karakter B5 (per Karakter)', 10000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Quest Hangout B4</div>
+                        <div class="text-[11px] text-slate-400">Hangout Event Bintang 4 (per karakter)</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">15k <span class="text-[10px] font-normal text-slate-400">/char</span></span>
+                        <button onclick="addToOrder('[Genshin] Quest Hangout B4 (per Karakter)', 15000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Joki Primogem / IF -->
+          <div data-category="primogem" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 text-[11px] font-bold text-purple-300">
+                    FARMING GACHA
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Joki Primogem / IF</h3>
+                  <p class="text-xs text-slate-400">100% manual dari eksplorasi &amp; quest</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">1.600 Primogem</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">35k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 1.600 Primogem', 35000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">3.200 Primogem</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">70k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 3.200 Primogem', 70000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">4.800 Primogem</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">95k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 4.800 Primogem', 95000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">6.400 Primogem</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">140k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 6.400 Primogem', 140000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">8.000 Primogem</div>
+                    <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">HEMAT 15K</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-emerald-300">160k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 8.000 Primogem (Hemat 15k)', 160000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">16.000 Primogem</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">320k</span>
+                    <button onclick="addToOrder('[Genshin] Joki 16.000 Primogem', 320000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Build Char & Character Talent -->
+          <div data-category="build" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
+                    ASIA ONLY
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Build Char (Asia Only)</h3>
+                  <p class="text-xs text-slate-400">Level Up Karakter, Senjata &amp; Talent</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 mb-4">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Lv up karakter 90 + senjata 90</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">55k</span>
+                    <button onclick="addToOrder('[Genshin] Build Char - Lv Up Karakter 90 + Senjata 90 (Asia)', 55000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Lv up karakter 90 + senjata 90 + talent</div>
+                    <div class="text-[11px] text-sky-300 font-medium">3 Talent Level 6</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">80k</span>
+                    <button onclick="addToOrder('[Genshin] Build Char - Lv Up Karakter 90 + Senjata 90 + Talent (3 Talent Level 6) (Asia)', 80000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Character Talent</div>
+                <div class="space-y-2">
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">PER 1 CROWN</div>
+                      <div class="text-[11px] text-slate-400">1 Talent mencapai Level 10</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">30k</span>
+                      <button onclick="addToOrder('[Genshin] Character Talent - Per 1 Crown (1 Talent Level 10) (Asia)', 30000)" class="add-btn-gi">+ Tambah</button>
+                    </div>
+                  </div>
+
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">TRIPLE CROWN</div>
+                      <div class="text-[11px] text-slate-400">3 Talent mencapai Level 10</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">80k</span>
+                      <button onclick="addToOrder('[Genshin] Character Talent - Triple Crown (3 Talent Level 10) (Asia)', 80000)" class="add-btn-gi">+ Tambah</button>
+                    </div>
+                  </div>
+
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">666 TALENT</div>
+                      <div class="text-[11px] text-slate-400">3 Talent mencapai Level 6</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">30k</span>
+                      <button onclick="addToOrder('[Genshin] Character Talent - 666 Talent (3 Talent Level 6) (Asia)', 30000)" class="add-btn-gi">+ Tambah</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-xs font-medium text-sky-200">
+              ✨ Akun Prematur / bekas reroll bisa dikerjakan!
+            </div>
+          </div>
+
+          <!-- 5. Explore (All Server) -->
+          <div data-category="explore" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-teal-500/15 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+                    ALL SERVER
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Explore (All Server)</h3>
+                  <p class="text-xs text-slate-400">Harga sudah termasuk quest persyaratan</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 mb-3">
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Mondstadt</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">100k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Mondstadt', 100000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Liyue (inc chasm atas)</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">150k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Liyue (inc chasm atas)', 150000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Chenyu Vale</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">80k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Chenyu Vale', 80000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Chasm Underground</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">80k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Chasm Underground', 80000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Inazuma (inc Enkanomiya)</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">250k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Inazuma (inc Enkanomiya)', 250000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Fontaine (inc Sea of Bygone)</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">350k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Fontaine (inc Sea of Bygone)', 350000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Natlan</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">350k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Natlan', 350000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Nod-krai (inc Frost Moon)</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">300k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Nod-krai (inc Frost Moon)', 300000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Sneznaya 7.0</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">200k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Sneznaya 7.0', 200000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Sneznaya 7.2</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">120k</span>
+                    <button onclick="addToOrder('[Genshin] Explore Map - Sneznaya 7.2', 120000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-teal-500/10 border border-teal-500/25 px-3 py-2 text-xs font-medium text-teal-200">
+              🗺️ Harga sudah termasuk quest persyaratan region.
+            </div>
+          </div>
+
+          <!-- 6. Mancing Mania -->
+          <div data-category="mancing" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-indigo-500/15 border border-indigo-400/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+                    SENJATA MANCING
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Mancing Mania</h3>
+                  <p class="text-xs text-slate-400">Semua Senjata Mancing Harga Sama (The Catch, Fleuve Cendre, End of the Line, dll)</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">R1 / GET Senjata</div>
+                    <div class="text-[11px] text-slate-400">Dapatkan senjata mancing pilihan</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">15k</span>
+                    <button onclick="addToOrder('[Genshin] Mancing Mania - R1 / Get Senjata', 15000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">R5 Full Refinement</div>
+                    <div class="text-[11px] text-slate-400">Senjata + 4 material refinement</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">45k</span>
+                    <button onclick="addToOrder('[Genshin] Mancing Mania - R5 Full Refinement', 45000)" class="add-btn-gi">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-white/5 border border-white/10 p-3 text-xs text-slate-300">
+              🎣 Berlaku untuk semua senjata mancing di seluruh region.
+            </div>
+          </div>
+
+          <!-- 7. Materials -->
+          <div data-category="materials" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                    FARMING RESOURCE
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Materials</h3>
+                  <p class="text-xs text-slate-400">Farming material ascend, ore, kayu, mobs &amp; boss</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">
+                    Local Material <span class="normal-case font-medium text-sky-300">(bunga untuk ascend char)</span>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">1 pcs</div>
+                        <div class="text-[11px] text-slate-400">Bunga / Local Specialty satuan</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">100 <span class="text-[10px] font-normal text-slate-400">/pcs</span></span>
+                        <button onclick="addToOrder('[Genshin] Materials - Local Material (1 pcs)', 100)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">168 pcs</div>
+                        <div class="text-[11px] text-emerald-300">Paket Full Ascend Lv. 90</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-emerald-300">15k</span>
+                        <button onclick="addToOrder('[Genshin] Materials - Local Material (168 pcs)', 15000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Food Material, Ore, Wood</div>
+                  <div class="item-row">
+                    <div class="min-w-0">
+                      <div class="text-sm font-semibold text-white">1 pcs</div>
+                      <div class="text-[11px] text-slate-400">Bahan masakan, crystal/ore, atau kayu</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="text-sm font-bold text-sky-300">100 <span class="text-[10px] font-normal text-slate-400">/pcs</span></span>
+                      <button onclick="addToOrder('[Genshin] Materials - Food Material / Ore / Wood (1 pcs)', 100)" class="add-btn-gi">+ Tambah</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Mobs &amp; Boss</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Easy mobs</div>
+                        <div class="text-[11px] text-slate-400">Hilichurl, Slime, Treasure Hoarder, dll</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">100 <span class="text-[10px] font-normal text-slate-400">/mobs</span></span>
+                        <button onclick="addToOrder('[Genshin] Materials - Easy Mobs (per mob)', 100)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Elite mobs</div>
+                        <div class="text-[11px] text-slate-400">Ruin Guard, Fatui, Consecrated Beast, dll</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">200 <span class="text-[10px] font-normal text-slate-400">/mobs</span></span>
+                        <button onclick="addToOrder('[Genshin] Materials - Elite Mobs (per mob)', 200)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">World boss</div>
+                        <div class="text-[11px] text-slate-400">Normal Boss material ascend karakter</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">1k <span class="text-[10px] font-normal text-slate-400">/Boss</span></span>
+                        <button onclick="addToOrder('[Genshin] Materials - World Boss (per Boss)', 1000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Weekly boss</div>
+                        <div class="text-[11px] text-slate-400">Trounce Domain material talent</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">2k <span class="text-[10px] font-normal text-slate-400">/Boss</span></span>
+                        <button onclick="addToOrder('[Genshin] Materials - Weekly Boss (per Boss)', 2000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-xs font-medium text-amber-200">
+              📦 Bisa disesuaikan jumlah pcs / mobs / boss di ringkasan pesanan di bawah.
+            </div>
+          </div>
+
+          <!-- 8. Endgame -->
+          <div data-category="endgame" class="price-card-gi glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-rose-500/15 border border-rose-400/30 px-2.5 py-0.5 text-[11px] font-bold text-rose-300">
+                    ENDGAME CHALLENGE
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Endgame</h3>
+                  <p class="text-xs text-slate-400">Spiral Abyss, Imaginarium Theatre &amp; Stygian Onslaught</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Spiral Abyss</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Floor 11</div>
+                        <div class="text-[11px] text-slate-400">Full Star clear Floor 11</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">10k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Spiral Abyss Floor 11', 10000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Floor 12</div>
+                        <div class="text-[11px] text-slate-400">Full Star clear Floor 12</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">20k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Spiral Abyss Floor 12', 20000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Imaginarium Theatre</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Normal Mode</div>
+                        <div class="text-[11px] text-slate-400">Estimasi 10k – 20k (tergantung build akun)</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">10-20k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Imaginarium Theatre Normal Mode (10k-20k)', 10000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Visionary Mode</div>
+                        <div class="text-[11px] text-slate-400">Full clear Visionary Mode</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">30k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Imaginarium Theatre Visionary Mode', 30000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Lunar Mode</div>
+                        <div class="text-[11px] text-slate-400">Full clear Lunar Mode</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">45k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Imaginarium Theatre Lunar Mode', 45000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-rose-300 mb-2">Stygian Onslaught</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Difficulty 3</div>
+                        <div class="text-[11px] text-slate-400">Clear Stygian Onslaught Difficulty 3</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">10k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Stygian Onslaught Difficulty 3', 10000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Difficulty 4</div>
+                        <div class="text-[11px] text-slate-400">Clear Stygian Onslaught Difficulty 4</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">20k</span>
+                        <button onclick="addToOrder('[Genshin] Endgame - Stygian Onslaught Difficulty 4', 20000)" class="add-btn-gi">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-2 text-xs font-medium text-rose-200">
+              ⚔️ Dikerjakan manual sesuai karakter &amp; build yang tersedia di akun.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PANEL 2: PRICE LIST WUTHERING WAVES                       -->
+      <!-- ========================================================= -->
+      <div id="panel-wuwa" style="display: none;">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Wuthering Waves</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-extrabold text-white">Price List Joki Wuthering Waves</h3>
+            <p class="mt-1 text-xs sm:text-sm text-stone-400">Klik <span class="text-red-300 font-semibold">+ Tambah</span> pada paket untuk hitung total &amp; kirim order ke WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Wuthering Waves) -->
+        <div class="flex flex-wrap gap-2 mb-7">
+          <button onclick="filterCategory('wuwa', 'all', this)" class="filter-tab-wuwa tab-active-wuwa rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold transition">
+            Semua
+          </button>
+          <button onclick="filterCategory('wuwa', 'rawat', this)" class="filter-tab-wuwa tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Rawat Akun
+          </button>
+          <button onclick="filterCategory('wuwa', 'quest', this)" class="filter-tab-wuwa tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Quest
+          </button>
+          <button onclick="filterCategory('wuwa', 'build', this)" class="filter-tab-wuwa tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Build Karakter
+          </button>
+          <button onclick="filterCategory('wuwa', 'databank', this)" class="filter-tab-wuwa tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Databank
+          </button>
+          <button onclick="filterCategory('wuwa', 'explore', this)" class="filter-tab-wuwa tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Eksplorasi
+          </button>
+        </div>
+
+        <!-- Cards Grid (Wuthering Waves) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- 1. Rawat Akun (Wuthering Waves) -->
+          <div data-category="rawat" class="price-card-wuwa glass-card rounded-2xl p-5 flex flex-col justify-between border-sky-500/40">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-sky-500/15 border border-sky-400/30 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                    DAILY &amp; PATCH MAINTENANCE
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Rawat Akun</h3>
+                  <p class="text-xs text-slate-400">Paket perawatan rutin akun Wuthering Waves</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Monthly</div>
+                    <div class="text-[11px] text-slate-400">Daily Activity &amp; Waveplate bulanan</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">130k</span>
+                    <button onclick="addToOrder('[WuWa] Rawat Akun - Monthly', 130000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Monthly + Event</div>
+                    <div class="text-[11px] text-slate-400">Perawatan bulanan termasuk clear event aktif</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">200k</span>
+                    <button onclick="addToOrder('[WuWa] Rawat Akun - Monthly + Event', 200000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Monthly + Event + Story patch</div>
+                    <div class="text-[11px] text-slate-400">Bulanan + event + main/companion story patch</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">220k</span>
+                    <button onclick="addToOrder('[WuWa] Rawat Akun - Monthly + Event + Story patch', 220000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">1 Patch + Event + Story</div>
+                    <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">FULL 1 PATCH</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-emerald-300">250k</span>
+                    <button onclick="addToOrder('[WuWa] Rawat Akun - 1 Patch + Event + Story', 250000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-sky-500/10 border border-sky-500/25 px-3 py-2 text-xs font-medium text-sky-200">
+              📸 Dikerjakan manual setiap hari &amp; laporan progres rutin.
+            </div>
+          </div>
+
+          <!-- 2. Quest (Wuthering Waves) -->
+          <div data-category="quest" class="price-card-wuwa glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 text-[11px] font-bold text-purple-300">
+                    STORY &amp; SIDE QUEST
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Quest</h3>
+                  <p class="text-xs text-slate-400">Main Act per Patch &amp; Miscellaneous Quest</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-sky-300 mb-2">Main Act</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Patch 1.0 – 1.4</div>
+                        <div class="text-[11px] text-slate-400">Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">15k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 1.0 - 1.4 (per Patch)', 15000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.0</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">30k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.0', 30000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.2</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">30k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.2', 30000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.4</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">40k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.4', 40000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.5</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">25k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.5', 25000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.6</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">25k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.6', 25000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.7</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">30k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.7', 30000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="text-sm font-semibold text-white min-w-0">Patch 2.8</div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">25k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 2.8', 25000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Patch 3.0 – 3.4</div>
+                        <div class="text-[11px] text-slate-400">Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">30k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[WuWa] Quest Main Act 3.0 - 3.4 (per Patch)', 30000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Miscellaneous</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-purple-200">Quest ungu</div>
+                        <div class="text-[11px] text-slate-400">Companion Story Quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">15k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Ungu (Companion Story)', 15000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-emerald-300">Quest hijau</div>
+                        <div class="text-[11px] text-slate-400">Exploration Quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">12k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Hijau (Exploration Quest)', 12000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-sky-300">Quest biru</div>
+                        <div class="text-[11px] text-slate-400">Side Quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-sky-300">5k</span>
+                        <button onclick="addToOrder('[WuWa] Quest Biru (Side Quest)', 5000)" class="add-btn-wuwa">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Build Karakter (Wuthering Waves) -->
+          <div data-category="build" class="price-card-wuwa glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
+                    RESONATOR UPGRADE
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Build Karakter</h3>
+                  <p class="text-xs text-slate-400">Ascension Resonator &amp; Farming Build Echo</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Level up/Ascend</div>
+                    <div class="text-[11px] text-slate-400">Farming boss &amp; material ascend resonator</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">30k</span>
+                    <button onclick="addToOrder('[WuWa] Build Karakter - Level up / Ascend', 30000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Build Echo</div>
+                    <div class="text-[11px] text-slate-400">Farming &amp; tuning set Echo sesuai rekomendasi</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">50k</span>
+                    <button onclick="addToOrder('[WuWa] Build Karakter - Build Echo', 50000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/25 px-3 py-2 text-xs font-medium text-blue-200">
+              ⚡ Disesuaikan dengan Waveplate &amp; stok Crystal Solvent yang tersedia di akun.
+            </div>
+          </div>
+
+          <!-- 4. Databank (Wuthering Waves) -->
+          <div data-category="databank" class="price-card-wuwa glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-indigo-500/15 border border-indigo-400/30 px-2.5 py-0.5 text-[11px] font-bold text-indigo-300">
+                    DATA BANK LEVELING
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Databank</h3>
+                  <p class="text-xs text-slate-400">Farming koleksi Echo untuk menaikkan level Data Bank</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Level 1~10</div>
+                    <div class="text-[11px] text-slate-400">Naikkan level Data Bank dari 1 hingga 10</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">60k</span>
+                    <button onclick="addToOrder('[WuWa] Databank - Level 1~10', 60000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Level 1~20</div>
+                    <div class="text-[11px] text-slate-400">Naikkan level Data Bank dari 1 hingga 20</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">110k</span>
+                    <button onclick="addToOrder('[WuWa] Databank - Level 1~20', 110000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Level 1~30</div>
+                    <div class="text-[11px] text-emerald-300">Max Data Bank Level 30</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-emerald-300">110k</span>
+                    <button onclick="addToOrder('[WuWa] Databank - Level 1~30', 110000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-indigo-500/10 border border-indigo-500/25 px-3 py-2 text-xs font-medium text-indigo-200">
+              📡 Membuka drop Echo bintang 5 (Gold) lebih tinggi secara otomatis.
+            </div>
+          </div>
+
+          <!-- 5. Eksplorasi (Wuthering Waves) -->
+          <div data-category="explore" class="price-card-wuwa glass-card rounded-2xl p-5 flex flex-col justify-between md:col-span-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-teal-500/15 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+                    EKSPLORASI MAP 100%
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Eksplorasi Map (Wuthering Waves)</h3>
+                  <p class="text-xs text-slate-400">Clear Supply Chest, Sonance Casket, Bobfly &amp; tantangan wilayah</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">All Huanglong</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">150k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - All Huanglong', 150000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">All Blackshores</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">50k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - All Blackshores', 50000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">All Rinascita</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">250k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - All Rinascita', 250000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Septimont</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">80k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Septimont', 80000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Sanguis Plateaus</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">40k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Sanguis Plateaus', 40000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Fabricatorium of the Deep</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">40k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Fabricatorium of the Deep', 40000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Avinoleum</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">40k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Avinoleum', 40000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Lahai Roi</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">200k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Lahai Roi', 200000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Frostlands</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">100k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Frostlands', 100000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="text-sm font-semibold text-white min-w-0">Dimmr Plains</div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-sky-300">100k</span>
+                    <button onclick="addToOrder('[WuWa] Eksplorasi - Dimmr Plains', 100000)" class="add-btn-wuwa">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-teal-500/10 border border-teal-500/25 px-3 py-2 text-xs font-medium text-teal-200">
+              🌊 Dikerjakan manual 100% aman &amp; bisa dipantau lewat live TikTok @paujoki.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PANEL 3: PRICE LIST HONKAI: STAR RAIL                     -->
+      <!-- ========================================================= -->
+      <div id="panel-hsr" style="display: none;">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-red-400">Honkai: Star Rail</span>
+            <h3 class="mt-1 text-xl sm:text-2xl font-extrabold text-white">Price List Joki Honkai: Star Rail</h3>
+            <p class="mt-1 text-xs sm:text-sm text-stone-400">Klik <span class="text-red-300 font-semibold">+ Tambah</span> pada paket untuk hitung total &amp; kirim order ke WhatsApp.</p>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs (Honkai: Star Rail) -->
+        <div class="flex flex-wrap gap-2 mb-7">
+          <button onclick="filterCategory('hsr', 'all', this)" class="filter-tab-hsr tab-active-hsr rounded-xl border border-white/10 px-3.5 py-2 text-xs font-semibold transition">
+            Semua
+          </button>
+          <button onclick="filterCategory('hsr', 'rawat', this)" class="filter-tab-hsr tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Rawat Akun
+          </button>
+          <button onclick="filterCategory('hsr', 'quest', this)" class="filter-tab-hsr tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Quest
+          </button>
+          <button onclick="filterCategory('hsr', 'explore', this)" class="filter-tab-hsr tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Eksplorasi
+          </button>
+          <button onclick="filterCategory('hsr', 'build', this)" class="filter-tab-hsr tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Build Karakter
+          </button>
+          <button onclick="filterCategory('hsr', 'endgame', this)" class="filter-tab-hsr tab-btn-default rounded-xl px-3.5 py-2 text-xs font-semibold transition">
+            Endgame
+          </button>
+        </div>
+
+        <!-- Cards Grid (Honkai: Star Rail) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+          <!-- 1. Rawat Akun (Honkai: Star Rail) -->
+          <div data-category="rawat" class="price-card-hsr glass-card rounded-2xl p-5 flex flex-col justify-between border-amber-500/40">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-amber-500/15 border border-amber-400/30 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                    DAILY &amp; TRAILBLAZE POWER
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Rawat Akun</h3>
+                  <p class="text-xs text-slate-400">Paket Reguler &amp; VIP perawatan akun HSR</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Paket Reguler</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Weekly</div>
+                        <div class="text-[11px] text-slate-400">Daily Training, Trailblaze Power &amp; SU/DU Mingguan</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">25k</span>
+                        <button onclick="addToOrder('[HSR] Rawat Akun - Weekly', 25000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Monthly</div>
+                        <div class="text-[11px] text-slate-400">Perawatan akun penuh selama 30 hari</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">105k</span>
+                        <button onclick="addToOrder('[HSR] Rawat Akun - Monthly', 105000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Patchly</div>
+                        <div class="text-[11px] text-slate-400">Perawatan akun selama 1 siklus patch penuh</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">135k</span>
+                        <button onclick="addToOrder('[HSR] Rawat Akun - Patchly', 135000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Paket VIP</span>
+                    <span class="rounded bg-purple-500/20 border border-purple-400/30 px-2 py-0.5 text-[10px] font-bold text-purple-200">PRIORITAS</span>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="item-row border-purple-500/25 bg-purple-950/20">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">VIP Monthly</div>
+                        <div class="text-[11px] text-slate-400">Perawatan bulanan prioritas + bonus konten</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-purple-300">150k</span>
+                        <button onclick="addToOrder('[HSR] Rawat Akun VIP - Monthly', 150000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">VIP Patchly</div>
+                        <div class="text-[11px] text-emerald-300">Full 1 patch prioritas lengkap</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-emerald-300">190k</span>
+                        <button onclick="addToOrder('[HSR] Rawat Akun VIP - Patchly', 190000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-amber-500/10 border border-amber-500/25 px-3 py-2 text-xs font-medium text-amber-200">
+              🚂 Dikerjakan manual setiap hari &amp; laporan progres rutin.
+            </div>
+          </div>
+
+          <!-- 2. Quest (Honkai: Star Rail) -->
+          <div data-category="quest" class="price-card-hsr glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-purple-500/15 border border-purple-400/30 px-2.5 py-0.5 text-[11px] font-bold text-purple-300">
+                    TRAILBLAZE &amp; COMPANION
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Quest</h3>
+                  <p class="text-xs text-slate-400">Main Story Trailblaze Quest &amp; Side Missions</p>
+                </div>
+              </div>
+
+              <div class="space-y-4">
+                <div>
+                  <div class="text-xs font-bold uppercase tracking-wider text-amber-300 mb-2">Main Story (Trailblaze Quest)</div>
+                  <div class="space-y-2">
+                    <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Trailblaze Quest 1.0–4.7</div>
+                        <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">PAKET FULL STORY</span>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-emerald-300">340k</span>
+                        <button onclick="addToOrder('[HSR] Quest - Trailblaze Quest 1.0-4.7', 340000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Belobog Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">Jarilo-VI • Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">10k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Belobog Trailblaze Quest (per Patch)', 10000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Luofu Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">Xianzhou Luofu • Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">10k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Luofu Trailblaze Quest (per Patch)', 10000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Penacony Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">Planet of Festivities • Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">12,5k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Penacony Trailblaze Quest (per Patch)', 12500)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Amphoreus Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">The Eternal Land • Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">15k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Amphoreus Trailblaze Quest (per Patch)', 15000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Planarcadia Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">20k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Planarcadia Trailblaze Quest (per Patch)', 20000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-white">Astropolis Trailblaze Quest</div>
+                        <div class="text-[11px] text-slate-400">Harga per Patch</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">20k <span class="text-[10px] font-normal text-slate-400">/Patch</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Astropolis Trailblaze Quest (per Patch)', 20000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="pt-2 border-t border-white/10">
+                  <div class="text-xs font-bold uppercase tracking-wider text-purple-300 mb-2">Side &amp; Companion Quest</div>
+                  <div class="space-y-2">
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-amber-200">Trailblaze Continuance</div>
+                        <div class="text-[11px] text-slate-400">Quest lanjutan per quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">12,5k <span class="text-[10px] font-normal text-slate-400">/Quest</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Trailblaze Continuance (per Quest)', 12500)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-purple-200">Companion Mission</div>
+                        <div class="text-[11px] text-slate-400">Story karakter per quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">5k <span class="text-[10px] font-normal text-slate-400">/Quest</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Companion Mission (per Quest)', 5000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+
+                    <div class="item-row">
+                      <div class="min-w-0">
+                        <div class="text-sm font-semibold text-sky-200">Adventure Quest</div>
+                        <div class="text-[11px] text-slate-400">Misi sampingan biru per quest</div>
+                      </div>
+                      <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-bold text-amber-300">3k <span class="text-[10px] font-normal text-slate-400">/Quest</span></span>
+                        <button onclick="addToOrder('[HSR] Quest - Adventure Quest (per Quest)', 3000)" class="add-btn-hsr">+ Tambah</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Eksplorasi (Honkai: Star Rail) -->
+          <div data-category="explore" class="price-card-hsr glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-teal-500/15 border border-teal-400/30 px-2.5 py-0.5 text-[11px] font-bold text-teal-300">
+                    CHEST, PUZZLE &amp; MINIGAMES
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Eksplorasi</h3>
+                  <p class="text-xs text-slate-400">Clear peti, puzzle, dan kolektibel seluruh map HSR</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 mb-3">
+                <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Full Clear (Herta Space Station–Planarcadia)</div>
+                    <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">ALL MAP BUNDLING</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-emerald-300">950k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - Full Clear (Herta Space Station - Planarcadia)', 950000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Astropolis</div>
+                    <div class="text-[11px] text-slate-400">inc. minigames + wispae</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">75k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Astropolis (inc. minigames + wispae)', 75000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Planarcadia</div>
+                    <div class="text-[11px] text-slate-400">inc. minigames + wispae</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">200k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Planarcadia (inc. minigames + wispae)', 200000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Amphoreus</div>
+                    <div class="text-[11px] text-slate-400">inc. nymph + puzzle + golden scapegoat</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">250k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Amphoreus (inc. nymph + puzzle + golden scapegoat)', 250000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Penacony</div>
+                    <div class="text-[11px] text-slate-400">inc. clockie + puzzle + sticker</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">265k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Penacony (inc. clockie + puzzle + sticker)', 265000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Xianzhou</div>
+                    <div class="text-[11px] text-slate-400">inc. hexanenus + puzzle</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">100k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Xianzhou (inc. hexanenus + puzzle)', 100000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Belobog</div>
+                    <div class="text-[11px] text-slate-400">inc. puzzle</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">35k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Belobog (inc. puzzle)', 35000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All Herta Space Station</div>
+                    <div class="text-[11px] text-slate-400">Clear chest &amp; puzzle Herta Space Station</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">25k</span>
+                    <button onclick="addToOrder('[HSR] Eksplorasi - All Herta Space Station', 25000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-xl bg-teal-500/10 border border-teal-500/25 px-3 py-2 text-xs font-medium text-teal-200">
+              🗺️ Sudah termasuk puzzle, minigames, dan kolektibel khusus masing-masing dunia.
+            </div>
+          </div>
+
+          <!-- 4. Build Karakter (Honkai: Star Rail) -->
+          <div data-category="build" class="price-card-hsr glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-blue-500/15 border border-blue-400/30 px-2.5 py-0.5 text-[11px] font-bold text-blue-300">
+                    CHARACTER &amp; RELIC BUILD
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Build Karakter</h3>
+                  <p class="text-xs text-slate-400">Level Up, Max Traces &amp; Farming Relic +15</p>
+                </div>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Level up 1–80</div>
+                    <div class="text-[11px] text-slate-400">Ascension &amp; level karakter sampai 80</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">10k</span>
+                    <button onclick="addToOrder('[HSR] Build Karakter - Level up 1-80', 10000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Max traces</div>
+                    <div class="text-[11px] text-slate-400">Farming material Crimson Calyx &amp; Weekly Boss</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">25k</span>
+                    <button onclick="addToOrder('[HSR] Build Karakter - Max traces', 25000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">Spam energi untuk relic +15 bagus</div>
+                    <div class="text-[11px] text-slate-400">Harga per 1 Relic +15 substat bagus</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">15k <span class="text-[10px] font-normal text-slate-400">/Relic</span></span>
+                    <button onclick="addToOrder('[HSR] Build Karakter - Spam energi relic +15 bagus (per Relic)', 15000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row border-emerald-500/30 bg-emerald-950/20">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">All komplit (termasuk semua relic +15 bagus)</div>
+                    <span class="inline-block mt-0.5 rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">FULL BUILD SIAP PAKAI</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-emerald-300">75k</span>
+                    <button onclick="addToOrder('[HSR] Build Karakter - All komplit (termasuk semua relic +15 bagus)', 75000)" class="rounded-lg bg-emerald-600/40 border border-emerald-500/50 px-2.5 py-1 text-xs font-semibold text-emerald-100 hover:bg-emerald-600 hover:text-white transition">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-blue-500/10 border border-blue-500/25 px-3 py-2 text-xs font-medium text-blue-200">
+              ⚡ Disesuaikan dengan Trailblaze Power &amp; stok Fuel yang tersedia di akun.
+            </div>
+          </div>
+
+          <!-- 5. Endgame (Honkai: Star Rail) -->
+          <div data-category="endgame" class="price-card-hsr glass-card rounded-2xl p-5 flex flex-col justify-between md:col-span-2">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div>
+                  <span class="inline-block rounded-md bg-rose-500/15 border border-rose-400/30 px-2.5 py-0.5 text-[11px] font-bold text-rose-300">
+                    ENDGAME CHALLENGE
+                  </span>
+                  <h3 class="mt-1.5 text-lg font-extrabold text-white">Endgame</h3>
+                  <p class="text-xs text-slate-400">Memory of Chaos, Pure Fiction, Apocalyptic Shadow &amp; Anomaly Arbitration</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">MoC 12</div>
+                    <div class="text-[11px] text-slate-400">Memory of Chaos Stage 12 Full Star</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">20k</span>
+                    <button onclick="addToOrder('[HSR] Endgame - MoC 12', 20000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">PF Stage 4</div>
+                    <div class="text-[11px] text-slate-400">Pure Fiction Stage 4 Full Star</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">20k</span>
+                    <button onclick="addToOrder('[HSR] Endgame - PF Stage 4', 20000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">APOC Stage 4</div>
+                    <div class="text-[11px] text-slate-400">Apocalyptic Shadow Difficulty 4 Full Star</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">20k</span>
+                    <button onclick="addToOrder('[HSR] Endgame - APOC Stage 4', 20000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+
+                <div class="item-row">
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-white">AA</div>
+                    <div class="text-[11px] text-slate-400">Harga per Knight / Boss</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-sm font-bold text-amber-300">20k <span class="text-[10px] font-normal text-slate-400">/Knight/Boss</span></span>
+                    <button onclick="addToOrder('[HSR] Endgame - AA (per Knight/Boss)', 20000)" class="add-btn-hsr">+ Tambah</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-xl bg-rose-500/10 border border-rose-500/25 px-3 py-2 text-xs font-medium text-rose-200">
+              ⚔️ Dikerjakan manual sesuai komposisi tim, Light Cone &amp; Relic yang tersedia di akun.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Interactive Order Calculator Box (Terpadu untuk Genshin, WuWa & HSR) -->
+      <div id="kalkulator-order" class="mt-8 glass-card rounded-2xl p-5 sm:p-6 border-red-800/50">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-white">Ringkasan Pesanan Kamu</h3>
+            <p class="text-xs text-stone-400">Bisa gabung paket Genshin Impact, Wuthering Waves &amp; Honkai: Star Rail dalam 1 order WhatsApp.</p>
+          </div>
+          <button onclick="clearOrder()" class="self-start sm:self-auto text-xs font-semibold text-red-400 hover:text-red-300 bg-transparent border-none">
+            Reset Pilihan
+          </button>
+        </div>
+
+        <div id="order-list" class="py-4 space-y-2 text-sm text-stone-400">
+          Belum ada layanan yang dipilih. Klik tombol <span class="text-red-300 font-semibold">+ Tambah</span> pada daftar harga di atas.
+        </div>
+
+        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row gap-3 sm:items-center min-w-0">
+            <div>
+              <div class="text-xs text-stone-400">Estimasi Total</div>
+              <div id="order-total" class="text-xl sm:text-2xl font-extrabold text-emerald-400">Rp 0</div>
+            </div>
+            <input
+              id="order-note"
+              type="text"
+              placeholder="Server / catatan (opsional, misal: Asia / SEA)"
+              class="w-full sm:w-64 rounded-xl bg-black/50 border border-white/15 px-3 py-2 text-xs text-white placeholder-stone-500 focus:border-red-600 focus:outline-none"
+            />
+          </div>
+
+          <button
+            onclick="checkoutWhatsApp()"
+            class="glow-btn inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white"
+          >
+            <span>Kirim Order ke WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Cara Order Section -->
+  <section id="cara-order" class="border-t border-red-950/60 bg-[#0e0b0c] py-12 sm:py-16">
+    <div class="section-container">
+      <div class="mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-red-400">Alur Pemesanan</span>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-white">Cara Order</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-950/80 border border-red-800/50 text-sm font-extrabold text-red-200">
+            1
+          </div>
+          <p class="text-sm font-medium text-stone-200 leading-relaxed">
+            Pilih game &amp; layanan yang kamu mau di price list.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-950/80 border border-red-800/50 text-sm font-extrabold text-red-200">
+            2
+          </div>
+          <p class="text-sm font-medium text-stone-200 leading-relaxed">
+            Kirim detail akun &amp; layanan lewat WhatsApp.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-950/80 border border-red-800/50 text-sm font-extrabold text-red-200">
+            3
+          </div>
+          <p class="text-sm font-medium text-stone-200 leading-relaxed">
+            Deal harga &amp; jadwal, pengerjaan dimulai.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5">
+          <div class="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-red-900/70 border border-red-700/50 text-sm font-extrabold text-red-100">
+            4
+          </div>
+          <p class="text-sm font-medium text-stone-200 leading-relaxed">
+            Pantau progres di live TikTok, tunggu laporan selesai.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-red-950/60 py-8 pb-24 sm:pb-10">
+    <div class="section-container flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="relative logo-badge flex h-10 w-10 shrink-0 items-center justify-center rounded-xl overflow-hidden border border-red-700/60 text-sm font-extrabold shadow-md shadow-red-950/60">
+          <img
+            src="https://lh3.googleusercontent.com/d/1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc=s256"
+            alt="Logo Khaedehara Service"
+            class="h-full w-full object-cover"
+            onerror="if(!this.dataset.step){this.dataset.step='1';this.src='https://drive.google.com/thumbnail?id=1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc&sz=w256';}else if(this.dataset.step==='1'){this.dataset.step='2';this.src='https://drive.google.com/uc?export=view&id=1pEK3CYYgLU2vTzRYHQOH_JIRE7t2SyOc';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+          />
+          <span style="display: none;" class="h-full w-full items-center justify-center">KS</span>
+        </span>
+        <div>
+          <div class="text-base font-extrabold text-white">Khaedehara Service</div>
+          <p class="mt-0.5 text-xs sm:text-sm text-stone-400">
+            Joki dikerjakan manual · Progres sambil live TikTok
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs sm:text-sm font-semibold">
+        <a
+          href="https://wa.me/6287865224611?text=Halo%20Mimin%20Khaedehara%20Service%2C%20saya%20mau%20tanya%20%2F%20order%20joki."
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-3.5 py-2 text-emerald-300 hover:bg-emerald-500/20 transition"
+        >
+          WhatsApp 0878-6522-4611
+        </a>
+        <a
+          href="https://www.tiktok.com/@paujoki"
+          target="_blank"
+          rel="noopener"
+          class="rounded-xl border border-red-800/50 bg-red-950/40 px-3.5 py-2 text-red-200 hover:bg-red-900/50 transition"
+        >
+          TikTok @paujoki
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Chat WA Button -->
+  <a
+    href="https://wa.me/6287865224611?text=Halo%20Mimin%20Khaedehara%20Service%2C%20saya%20mau%20order%20joki."
+    target="_blank"
+    rel="noopener"
+    class="glow-btn fixed bottom-5 right-4 z-50 inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs sm:text-sm font-extrabold text-white"
+  >
+    <span>Chat WA</span>
+  </a>
+
+  <script>
+    const WA_NUMBER = '6287865224611';
+    let cart = [];
+
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function switchGame(game) {
+      const panelGi = document.getElementById('panel-gi');
+      const panelWuwa = document.getElementById('panel-wuwa');
+      const panelHsr = document.getElementById('panel-hsr');
+
+      const btnGi = document.getElementById('btn-game-gi');
+      const btnWuwa = document.getElementById('btn-game-wuwa');
+      const btnHsr = document.getElementById('btn-game-hsr');
+
+      const badgeGi = document.getElementById('badge-game-gi');
+      const badgeWuwa = document.getElementById('badge-game-wuwa');
+      const badgeHsr = document.getElementById('badge-game-hsr');
+
+      panelGi.style.display = 'none';
+      panelWuwa.style.display = 'none';
+      panelHsr.style.display = 'none';
+
+      btnGi.classList.remove('game-card-active-gi');
+      btnWuwa.classList.remove('game-card-active-wuwa');
+      btnHsr.classList.remove('game-card-active-hsr');
+
+      badgeGi.className = 'shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-stone-300';
+      badgeGi.textContent = 'Lihat Harga';
+      badgeWuwa.className = 'shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-stone-300';
+      badgeWuwa.textContent = 'Lihat Harga';
+      badgeHsr.className = 'shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-stone-300';
+      badgeHsr.textContent = 'Lihat Harga';
+
+      if (game === 'gi') {
+        panelGi.style.display = 'block';
+        btnGi.classList.add('game-card-active-gi');
+        badgeGi.className = 'shrink-0 rounded-lg bg-red-900/60 border border-red-700/50 px-2.5 py-1 text-[11px] font-bold text-red-100';
+        badgeGi.textContent = 'Aktif';
+      } else if (game === 'wuwa') {
+        panelWuwa.style.display = 'block';
+        btnWuwa.classList.add('game-card-active-wuwa');
+        badgeWuwa.className = 'shrink-0 rounded-lg bg-red-900/60 border border-red-700/50 px-2.5 py-1 text-[11px] font-bold text-red-100';
+        badgeWuwa.textContent = 'Aktif';
+      } else if (game === 'hsr') {
+        panelHsr.style.display = 'block';
+        btnHsr.classList.add('game-card-active-hsr');
+        badgeHsr.className = 'shrink-0 rounded-lg bg-red-900/60 border border-red-700/50 px-2.5 py-1 text-[11px] font-bold text-red-100';
+        badgeHsr.textContent = 'Aktif';
+      }
+    }
+
+    function filterCategory(game, category, btn) {
+      let tabSelector = '.filter-tab-gi';
+      let cardSelector = '.price-card-gi';
+      let activeClass = 'tab-active';
+
+      if (game === 'wuwa') {
+        tabSelector = '.filter-tab-wuwa';
+        cardSelector = '.price-card-wuwa';
+        activeClass = 'tab-active-wuwa';
+      } else if (game === 'hsr') {
+        tabSelector = '.filter-tab-hsr';
+        cardSelector = '.price-card-hsr';
+        activeClass = 'tab-active-hsr';
+      }
+
+      document.querySelectorAll(tabSelector).forEach(el => {
+        el.classList.remove(activeClass);
+        el.classList.add('tab-btn-default');
+      });
+      btn.classList.remove('tab-btn-default');
+      btn.classList.add(activeClass);
+
+      document.querySelectorAll(cardSelector).forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function addToOrder(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderOrder();
+    }
+
+    function updateQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      renderOrder();
+    }
+
+    function clearOrder() {
+      cart = [];
+      renderOrder();
+    }
+
+    function renderOrder() {
+      const listEl = document.getElementById('order-list');
+      const totalEl = document.getElementById('order-total');
+
+      if (cart.length === 0) {
+        listEl.innerHTML = 'Belum ada layanan yang dipilih. Klik tombol <span class="text-red-300 font-semibold">+ Tambah</span> pada daftar harga di atas.';
+        totalEl.textContent = 'Rp 0';
+        return;
+      }
+
+      let total = 0;
+      listEl.innerHTML = cart.map((item, idx) => {
+        const subtotal = item.price * item.qty;
+        total += subtotal;
+        return `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-black/40 border border-white/10 px-3 py-2 min-w-0">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-semibold text-white truncate">${item.name}</div>
+              <div class="text-xs text-stone-400">${formatRupiah(item.price)} x ${item.qty}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateQty(${idx}, -1)" class="h-7 w-7 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20 border-none">-</button>
+              <span class="w-5 text-center text-xs font-bold text-white">${item.qty}</span>
+              <button onclick="updateQty(${idx}, 1)" class="h-7 w-7 rounded-lg bg-red-900/60 border border-red-700/50 text-white font-bold hover:bg-red-800">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatRupiah(total);
+    }
+
+    function checkoutWhatsApp() {
+      const note = document.getElementById('order-note').value.trim();
+      let message = 'Halo Mimin Khaedehara Service, saya mau order joki:%0A%0A';
+
+      if (cart.length === 0) {
+        message = 'Halo Mimin Khaedehara Service, saya mau tanya-tanya / order jasa joki.';
+      } else {
+        let total = 0;
+        cart.forEach((item, idx) => {
+          const subtotal = item.price * item.qty;
+          total += subtotal;
+          message += `${idx + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(subtotal)}%0A`;
+        });
+        message += `%0A*Estimasi Total:* ${formatRupiah(total)}`;
+        if (note) {
+          message += `%0A*Server / Catatan:* ${encodeURIComponent(note)}`;
+        }
+        message += '%0A%0AMohon info jadwal pengerjaannya ya min!';
+      }
+
+      window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
